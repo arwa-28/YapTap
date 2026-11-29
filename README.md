@@ -2,6 +2,10 @@
 
 Screen recording made simple. A good listener, just for you.
 
+<a href="https://chromewebstore.google.com/detail/yaptap/pnnbfccobhlakbccajmehjnhbkcfbhem">
+  <img src="https://img.shields.io/badge/Add_to_Chrome-Chrome_Web_Store-4285F4?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Add YapTap to Chrome" />
+</a>
+
 YapTap is a Chrome extension (Manifest V3) that records your screen, your microphone, your system audio, or any mix of them, and saves the result straight to your downloads folder. There are no accounts, no servers and no uploads. Everything happens in your browser.
 
 ![YapTap popup and recording page](docs/preview.png)
@@ -18,7 +22,16 @@ YapTap is a Chrome extension (Manifest V3) that records your screen, your microp
 - Recording stops on its own if you end screen sharing from Chrome's own bar
 - Nothing leaves your machine
 
-## Install (development)
+## Install
+
+### From the Chrome Web Store (recommended)
+
+1. Open the [YapTap page](https://chromewebstore.google.com/detail/yaptap/pnnbfccobhlakbccajmehjnhbkcfbhem) on the Chrome Web Store.
+2. Click **Add to Chrome**.
+3. Pin YapTap from the puzzle-piece menu so it's always in your toolbar.
+
+<details>
+<summary><b>Install from source (for developers)</b></summary>
 
 1. Clone or download this repository.
 2. Open `chrome://extensions` in Chrome.
@@ -27,6 +40,8 @@ YapTap is a Chrome extension (Manifest V3) that records your screen, your microp
 5. Pin YapTap from the puzzle-piece menu so it's always in your toolbar.
 
 After you edit any file, click the reload icon on the YapTap card in `chrome://extensions`, then reopen the popup or recording tab.
+
+</details>
 
 ## How to use
 
@@ -58,6 +73,10 @@ System audio comes from Chrome's share dialog, so there are a few things to know
 - The recording page has to stay open while you record. Closing the tab ends the recording, and the part that wasn't saved yet is lost. Don't open two recording tabs at the same time.
 - `.webm` files from the browser's recorder don't contain duration information, so some players can't seek in them. You can fix this without re-encoding: `ffmpeg -i input.webm -c copy output.webm`.
 
+## Privacy
+
+YapTap has no accounts, no servers and no uploads. Your recordings are saved to your own device and never leave it. The extension requests no special permissions in `manifest.json`. For the full details, read the [privacy policy](PRIVACY.md).
+
 ## Project structure
 
 ```
@@ -76,12 +95,12 @@ extension/
 ├── shared/
 │   └── theme.css          Palette, font, reset and shared button styles
 ├── fonts/
-│   └── Nunito.ttf       Bundled font
+│   └── Nunito.ttf         Bundled font
 ├── icons/                 Extension icons (16, 32, 48, 128 px)
 └── images/                Logo files (SVG + PNG): full, stacked and mark only
 docs/
-└── preview.png            Screenshots used in this README
-└── preview-recording.png           
+├── preview.png            Screenshots used in this README
+└── preview-recording.png
 ```
 
 ## How it works
@@ -92,7 +111,6 @@ docs/
 - The countdown runs after the share dialog closes, so the dialog never ends up in your recording.
 - `MediaRecorder` delivers a chunk every second. Each chunk is appended to a temporary file in the Origin Private File System, which lives on your disk. When you stop, the file is handed to the browser as a download, read from disk and not loaded into memory.
 - The timer uses `performance.now()` and subtracts paused time, so it doesn't drift.
-- The extension requests no special permissions in `manifest.json`.
 
 ### Performance settings
 
@@ -135,3 +153,7 @@ The look comes from `shared/theme.css`. Change a variable there and both pages u
 
 - Seekable WebM files (write the duration into the file)
 - MP4 export
+
+## Feedback and contributing
+
+Found a bug or have an idea? [Open an issue](../../issues). Pull requests are welcome too.

@@ -18,7 +18,11 @@ def need(rel, why):
         errors.append(f"Missing file '{rel}' ({why})")
 
 # 1) metadata limits
-if len(m.get("name", "")) > 45: errors.append("name is longer than 45 characters")
+name_len = len(m.get("name", ""))
+if name_len > 75:
+    errors.append(f"name is {name_len} characters; Chrome Web Store max is 75")
+elif name_len > 45:
+    warns.append(f"name is {name_len} characters: fine for Chrome (max 75), but Edge Add-ons only accepts 45")
 if len(m.get("description", "")) > 132: errors.append("description is longer than 132 characters")
 if not re.fullmatch(r"\d+(\.\d+){0,3}", m.get("version", "")): errors.append("version must look like 1.2.3")
 if m.get("manifest_version") != 3: errors.append("manifest_version must be 3")
@@ -41,7 +45,7 @@ for d, _, fs in os.walk(src):
             if ref.startswith(("data:", "#", "chrome-extension:")): continue
             if ref.startswith(("http://", "https://", "//")):
                 (errors if tag == "script" else warns).append(f"{p}: remote {tag} '{ref}' (remote code is not allowed)" if tag == "script"
-                                                              else f"{p}: remote {tag} '{ref}' (avoid external resources)")
+                                                            else f"{p}: remote {tag} '{ref}' (avoid external resources)")
                 continue
             if not os.path.exists(os.path.normpath(os.path.join(d, ref.split("?")[0]))):
                 errors.append(f"{p}: references '{ref}' which does not exist")

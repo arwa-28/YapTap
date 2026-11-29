@@ -1,8 +1,8 @@
 {
     "manifest_version": 3,
-    "name": "YapTap",
-    "version": "1.0.0",
-    "description": "Screen recording made simple. A good listener, just for you.",
+    "name": "YapTap – Screen Recorder with Mic & System Audio",
+    "version": "1.0.1",
+    "description": "Free screen recorder for Chrome. Record your screen, mic, or system audio. No account, no uploads. Files save to your device.",
     "icons": {
         "16": "icons/icon16.png",
         "32": "icons/icon32.png",
@@ -10,7 +10,7 @@
         "128": "icons/icon128.png"
     },
     "action": {
-        "default_title": "YapTap",
+        "default_title": "YapTap – Screen Recorder",
         "default_popup": "popup/popup.html",
         "default_icon": {
             "16": "icons/icon16.png",
